@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>中国到东南亚跨境贸易分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7f5; --surface:#ffffff; --surface2:#eaf2ee; --ink:#14231e; --muted:#5a6d65;
+  --line:#d8e4dd; --teal:#0b6b57; --teal2:#083f35; --accent:#e4572e; --amber:#b7791f;
+  --good:#0b6b57; --warn:#9a5b00; --bad:#b42318; --chip:#e6f0eb;
+  --shadow:0 10px 30px rgba(8,63,53,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1512;--surface:#16211c;--surface2:#1c2b24;--ink:#e8f2ec;--muted:#a7bcb1;--line:#2a3d34;--teal:#3ec9a7;--teal2:#0f2e26;--accent:#ff7a4d;--amber:#e0a83e;--good:#3ec9a7;--warn:#e0a83e;--bad:#ff8a7a;--chip:#20352c;--shadow:none}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--teal);text-underline-offset:3px}
+button,input,select{min-height:40px;font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 64px}
+.hero{background:var(--teal2);color:#eafff6;margin:0 -18px;padding:34px 22px 30px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border:36px solid rgba(255,255,255,.07);border-radius:50%}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.14);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.hero h1{font-family:"Noto Serif SC",serif;font-size:clamp(28px,6vw,48px);line-height:1.18;margin:16px 0 12px;max-width:760px;position:relative;z-index:1}
+.hero h1 em{color:#ffb59d;font-style:normal}
+.hero p{max-width:720px;color:#cfe8dc;margin:0;position:relative;z-index:1}
+.hero .meta{font-size:13px;color:#9fc7b6;margin-top:16px}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:-2px 0 0;padding-top:18px}
+.verdict div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.verdict b{display:block;font-size:20px;line-height:1.3}
+.verdict span{font-size:13px;color:var(--muted)}
+.verdict .n{color:var(--accent);font-weight:900;font-size:13px}
+section{margin-top:42px}
+h2{font-family:"Noto Serif SC",serif;font-size:clamp(22px,4vw,30px);margin:0 0 8px;line-height:1.3}
+.lead{color:var(--muted);max-width:780px;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat b{font-size:28px;display:block;line-height:1.1;color:var(--teal)}
+.stat span{font-size:13px;color:var(--muted);display:block;margin-top:6px}
+.note{font-size:13px;color:var(--muted);background:var(--surface2);border-radius:12px;padding:12px 14px;margin-top:12px}
+.note strong{color:var(--ink)}
+/* country */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tabs button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:700}
+.tabs button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+@media(prefers-color-scheme:dark){.tabs button[aria-pressed="true"]{color:#06231b}}
+.country{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.country h3{margin:0;font-size:24px}
+.rankbadge{display:inline-block;background:var(--accent);color:#fff;font-weight:900;border-radius:8px;padding:2px 10px;font-size:13px;vertical-align:2px;margin-left:8px}
+.cgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;margin-top:14px}
+.bar-row{display:grid;grid-template-columns:86px 1fr 74px;gap:10px;align-items:center;font-size:13px;margin:8px 0}
+.bar{height:12px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+.bar i.alt{background:var(--accent)} .bar i.grey{background:#8aa79a}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv div{background:var(--surface2);border-radius:12px;padding:12px}
+.kv b{display:block;font-size:18px}.kv span{font-size:12px;color:var(--muted)}
+ul.tight{margin:8px 0;padding-left:20px} ul.tight li{margin:5px 0}
+/* categories */
+.catlist{display:grid;gap:10px}
+details.cat{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+details.cat summary{cursor:pointer;padding:16px 18px;list-style:none;display:flex;gap:14px;align-items:center;min-height:56px}
+details.cat summary::-webkit-details-marker{display:none}
+.cat .num{flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:var(--teal2);color:#fff;display:grid;place-items:center;font-weight:900}
+@media(prefers-color-scheme:dark){.cat .num{background:var(--teal);color:#06231b}}
+.cat .t{flex:1}.cat .t b{display:block;line-height:1.35}.cat .t span{font-size:13px;color:var(--muted)}
+.pill{flex:0 0 auto;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--teal)}
+.pill.mid{color:var(--warn)} .pill.high{color:var(--bad)}
+.cat .body{padding:0 18px 18px 70px;color:var(--muted);font-size:15px}
+.cat .body strong{color:var(--ink)}
+/* calc */
+.calc{background:var(--teal2);color:#eafff6;border-radius:22px;padding:24px}
+.calc h2{color:#fff}.calc .lead{color:#bcdccf}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.field{margin:14px 0}.field label{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px}
+.field output{color:#ffb59d}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.result{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:18px;align-self:start}
+.result .big{font-size:40px;font-weight:900;line-height:1.1}
+.result table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.result td{padding:6px 0;border-top:1px solid rgba(255,255,255,.14)}
+.result td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.verdictline{margin-top:12px;font-weight:800}
+/* tables as cards */
+.rows{display:grid;gap:10px}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:190px 1fr;gap:16px}
+.row b{line-height:1.4}.row p{margin:0;color:var(--muted);font-size:15px}
+.row .ok{color:var(--good);font-weight:800}.row .no{color:var(--bad);font-weight:800}.row .later{color:var(--warn);font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 8px;font-size:17px}.card p,.card li{color:var(--muted);font-size:15px}
+.card p{margin:0}
+.timeline{display:grid;gap:0}
+.step{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.step .when{font-weight:900;color:var(--accent)}
+.step b{display:block}.step p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.sources{font-size:14px;color:var(--muted)}
+.sources li{margin:8px 0;overflow-wrap:anywhere}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted)}
+@media(max-width:760px){
+  .verdict,.stats{grid-template-columns:1fr 1fr}
+  .cgrid,.calc-grid,.grid2{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:6px}
+  .cat .body{padding-left:18px}
+  .step{grid-template-columns:70px 1fr}
+  .hero{padding:26px 18px}
+}
+@media(max-width:430px){.verdict{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.kv{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <span class="tag">结论先行 · 2026 年 12 月 10 日研究</span>
+  <h1>先做<em>越南</em>，卖<em>家居收纳组合装</em>，用 Shopee + TikTok Shop 跨境直发</h1>
+  <p>这是给「有限资金、没有当地团队」的新手的最稳妥打法：不先租海外仓、不先做独立站、不先冲印度尼西亚。先用一个小而轻、不用认证的产品验证能不能赚钱，再扩大。</p>
+  <p class="meta">前提说明：你没有提供预算、经验和当地团队情况，本页按有限资金、无当地团队分析。如果你已有公司执照、当地伙伴或 1 万美元以上资金，排名会变（尤其印尼和海外仓）。</p>
+</header>
+
+<div class="verdict" aria-label="核心推荐">
+  <div><span class="n">第一步 · 市场</span><b>越南</b><span>2026 电商约 320 亿美元，+22%</span></div>
+  <div><span class="n">第二步 · 渠道</span><b>Shopee + TikTok Shop</b><span>两家占越南平台 GMV 的 97%</span></div>
+  <div><span class="n">第三步 · 产品</span><b>收纳组合装 $15–25</b><span>3–5 件套，不卖 3 美元单品</span></div>
+</div>
+
+<section>
+  <h2>市场还大，但「便宜小包」时代结束了</h2>
+  <p class="lead">东南亚电商还在两位数增长，增长却很不均匀；同时越南、泰国已经取消低值免税，每一单都要算关税和增值税。</p>
+  <div class="stats">
+    <div class="stat"><b>$2,260亿</b><span>2026 年东南亚电商 GMV（全渠道预测），同比 +18%<br>Google/Temasek/Bain《e-Conomy SEA 2026》</span></div>
+    <div class="stat"><b>$1,576亿</b><span>2025 年平台电商 GMV，同比 +22.8%<br>Momentum Works《Ecommerce in Southeast Asia 2026》</span></div>
+    <div class="stat"><b>98.8%</b><span>2025 年 Shopee、TikTok Shop（含 Tokopedia）、Lazada 占平台 GMV 的比例</span></div>
+    <div class="stat"><b>&gt;30%</b><span>卖家反映的综合成本占 GMV 比例（平台费+广告+物流+达人+优惠券），常常超过三成</span></div>
+  </div>
+  <div class="note"><strong>两个数字不要混：</strong>2,260 亿美元是 2026 年全渠道预测（e-Conomy SEA 2026）；1,576 亿美元是 2025 年仅平台的实际值（Momentum Works）。口径和年份不同，方向一致：高双位数增长、平台主导、视频/直播越来越重要——2025 年内容电商 497 亿美元，占平台 GMV 的 32%（2024 年为 20%）。</div>
+</section>
+
+<section>
+  <h2>六个市场怎么选</h2>
+  <p class="lead">新手排名：<strong>1 越南 · 2 泰国 · 3 马来西亚 · 4 菲律宾 · 5 新加坡（小众高端）· 6 印度尼西亚（以后带伙伴再进）</strong>。这个排名看重增长、离中国的物流距离和平台适配，而不是单纯看规模。点下面切换国家。</p>
+  <div class="tabs" id="countryTabs" role="group" aria-label="选择国家"></div>
+  <div class="country" id="countryCard" aria-live="polite"></div>
+  <div class="note">平台 GMV 与平台占比为 Momentum Works 2025 年数据；越南 320 亿美元为 e-Conomy SEA 2026 的 2026 年全渠道预测。2025 年平台增速受印尼 Bukalapak 退出、Tokopedia 调整影响，应理解为平台动态，不是整个市场的增速。</div>
+</section>
+
+<section>
+  <h2>最推荐的 7 类产品</h2>
+  <p class="lead">点开每一类看需求、利润空间、物流、认证和竞争。排名按新手的风险调整后收益，不是按市场大小。</p>
+  <div class="catlist" id="catList"></div>
+  <div class="note"><strong>利润数字要打折看：</strong>下面的批发→零售价差来自 Victor Jia 2026 年 3 月的单人简报（1688/阿里巴巴挂牌价与 Shopee 品类核查），是<strong>扣平台费（10–25%）、物流、关税/增值税、广告、达人佣金和退货之前的毛差</strong>，不是审计过的净利润。20 美元商品 60% 毛差是 12 美元，扣完 15–20% 平台抽成、2–4 美元跨境运费和税，净利薄得多。</div>
+  <div class="note"><strong>没进榜的：</strong>服装本身（尺码退货、纺织品关税、抄袭快）、护肤/化妆品液体、食品、保健品（认证最重）、智能手机和品牌电子产品（巨头主导、利润薄、保修认证重）、大件家具（破损、体积运费、安装）。</div>
+</section>
+
+<section>
+  <div class="calc">
+    <h2>先算一单赚不赚钱</h2>
+    <p class="lead">拖动滑杆，用你自己的报价替换。默认是报告里的示例组合装：零售 20 美元、货品成本约 7 美元。综合费率请按 30% 建模，低于这个数都当意外之喜。</p>
+    <div class="calc-grid">
+      <div>
+        <div class="field"><label>零售价 <output id="oPrice"></output></label><input type="range" id="inPrice" min="8" max="40" step="1" value="20"></div>
+        <div class="field"><label>货品成本（整套） <output id="oCost"></output></label><input type="range" id="inCost" min="2" max="20" step="0.5" value="7"></div>
+        <div class="field"><label>平台费+广告+达人等综合费率 <output id="oFee"></output></label><input type="range" id="inFee" min="10" max="45" step="1" value="30"></div>
+        <div class="field"><label>跨境运费 / 单 <output id="oShip"></output></label><input type="range" id="inShip" min="0" max="10" step="0.5" value="3"></div>
+        <div class="field"><label>关税+增值税（按零售价估算） <output id="oTax"></output></label><input type="range" id="inTax" min="0" max="30" step="1" value="10"></div>
+      </div>
+      <div class="result">
+        <div>每单净利（估算）</div>
+        <div class="big" id="netBig">—</div>
+        <table>
+          <tr><td>零售价</td><td id="rPrice"></td></tr>
+          <tr><td>货品成本</td><td id="rCost"></td></tr>
+          <tr><td>综合费用</td><td id="rFee"></td></tr>
+          <tr><td>运费</td><td id="rShip"></td></tr>
+          <tr><td>关税+增值税</td><td id="rTax"></td></tr>
+        </table>
+        <p class="verdictline" id="netVerdict"></p>
+      </div>
+    </div>
+    <p style="font-size:13px;color:#9fc7b6;margin:16px 0 0">这是测算工具，不是报价。真实关税按 HS 编码定，越南增值税 10%；下单前向货代拿这个组合装的包税（DDP）报价。报告的判断线：组合装扣完所有成本每单至少净赚 3–4 美元才值得做；做不到就换组合或改价格，不要靠冲量。</p>
+  </div>
+</section>
+
+<section>
+  <h2>渠道：先平台直发，别先囤货</h2>
+  <div class="rows">
+    <div class="row"><b>Shopee 跨境（SLS 直发）</b><p><span class="ok">从这里开始。</span>流量最大（平台份额 53%），搜索和复购强，新卖家有 3 个月佣金减免（交易/服务费照收）。一般需要中国大陆/香港营业执照，个人开不了。配送约 7–15 天。</p></div>
+    <div class="row"><b>TikTok Shop 跨境小包</b><p><span class="ok">和 Shopee 同步开始。</span>发现新品最强，2025 年 GMV 翻倍到 456 亿美元。适合能演示的产品（收纳、美妆工具、宠物）。要预算达人佣金（各品类约 2–20%）；2026 年 6 月起东南亚订单处理时限据报收紧到 48 小时。</p></div>
+    <div class="row"><b>Lazada 跨境</b><p><span class="later">第 3 个月以后再加。</span>三家里流量最小（平台份额约 11–12%），费率也不再更便宜。适合做品牌可信度，在泰国、新加坡、菲律宾相对更强。</p></div>
+    <div class="row"><b>海外仓</b><p><span class="no">不要一开始做。</span>先压货、先付关税、仓储费、滞销风险全是你的。等一个爆品在越南连续卖 60–90 天，再给这一个产品放一小批本地库存。</p></div>
+    <div class="row"><b>独立站 / DTC</b><p><span class="no">不要一开始做。</span>流量成本全自己扛，陌生海外卖家信任低，没有本地主体很难做货到付款。2025 年非平台 GMV 只有 278 亿美元，平台是 1,576 亿美元。</p></div>
+    <div class="row"><b>B2B 批发 / 经销商</b><p><span class="later">验证需求以后。</span>需要当地伙伴持有 BPOM/SNI/清真/FDA 等证照，你要让出利润和控制权。这是放大渠道，不是低成本测试。</p></div>
+  </div>
+  <div class="note">低风险路径：<strong>越南 1 个市场、1 个品类、Shopee + TikTok Shop 跨境直发、10–20 个 SKU、爆品先备 50–100 件</strong>。一份中文新手指南给的 1 万元人民币示例预算（平台押金 0–500、库存 4,000–6,000、头程物流 1,500–2,500、广告测试 1,000–1,500）只是示意，不是报价。</div>
+</section>
+
+<section>
+  <h2>2026 年的真实成本和门槛</h2>
+  <h3 style="margin:20px 0 10px">低值免税：越南、泰国已经没了</h3>
+  <div class="rows">
+    <div class="row"><b>越南</b><p><strong>无免税额</strong>——2025 年 2 月 18 日取消 100 万越南盾快递免税。增值税 10%，关税按 HS 编码（个别电子产品简报里写 0%，不要推广到你的产品）。</p></div>
+    <div class="row"><b>泰国</b><p><strong>无免税额</strong>——2026 年 1 月 1 日取消 1,500 泰铢免税，1 泰铢起征关税。增值税 7%。服装/鞋约 30%、包约 20%、多数其他商品 10–20%。2026 年 3 月宣布塑料/电子配件关税上限拟升到 30–40%，生效日期在所读来源中未确认，定价前复查泰国海关。</p></div>
+    <div class="row"><b>印度尼西亚</b><p>免税额只有 <strong>3 美元</strong>，等于没有。3–1,500 美元：统一 7.5% 关税 + 增值税（名义 12%、实际约 11%）+ 所得税预提。纺织品 15–25%、鞋 25–30%、包 15–20%。</p></div>
+    <div class="row"><b>马来西亚</b><p>空运快递关税门槛 500 林吉特（约 124 美元）；500 林吉特以下低值商品在结账时收 10% 销售税。</p></div>
+    <div class="row"><b>菲律宾</b><p>10,000 比索（约 159 美元）以下免关税和税；以上增值税 12%。门槛慷慨，但群岛尾程贵且慢。</p></div>
+    <div class="row"><b>新加坡</b><p>400 新元（约 313 美元）GST 边境减免；GST 9%，低值商品由海外卖家/平台在结账时收。多数商品关税 0%。</p></div>
+  </div>
+  <div class="note">很多旧攻略还写着泰国 1,500 泰铢、越南 100 万越南盾免税——2026 年已经不对了。按旧门槛算成本，每单会少算 7–17% 以上。</div>
+
+  <h3 style="margin:26px 0 10px">平台费：按综合 30% 建模</h3>
+  <div class="grid2">
+    <div class="card"><h3>Shopee</h3><p>佣金+核心费：新加坡 11–18%、马来西亚 10–24%、印尼 14–22%、泰国 8–17%、越南 7–25%、菲律宾 12–14%；2026 年 2 月起跨境卖家另加 5% 技术支持费（新/马/泰/越）；交易费约 3.27–3.78%；金币返现/免邮各 3–5%，实际近乎必开。来源：Digital in Asia 2026 年费率对比（2026 年中）。</p></div>
+    <div class="card"><h3>TikTok Shop / Lazada</h3><p>TikTok Shop 越南 2026 年 3 月起市场店 12.5%、Mall 店 14.5%（5 月起按品类 9–17.8%），另加 6% 交易费；马来西亚 8–19%、印尼 6–10%、泰国 6–10%、菲律宾 5–10%。Lazada 按国家/品类 4–22%，越南 2026 年起处理费 6%。Cube Asia 估算有效抽成 20–25%；Momentum Works 卖家访谈称综合成本常超 GMV 的 30%。</p></div>
+  </div>
+
+  <h3 style="margin:26px 0 10px">认证：一句话过滤法</h3>
+  <div class="card"><p>吃进嘴里、涂在皮肤上、插市电、发无线电信号的产品，都需要你现在没有的当地证照：印尼 BPOM + 清真（BPJPH）、泰国 FDA（必须由泰国公司持有）/ TISI、印尼 SNI、泰国 NBTC / 印尼 SDPPI 型式核准。普通塑料/亚克力/布艺收纳一般不触发这些——这正是它排第一的原因。当地语言标签在多数市场仍然需要。</p></div>
+
+  <h3 style="margin:26px 0 10px">RCEP、物流、付款</h3>
+  <div class="rows">
+    <div class="row"><b>RCEP</b><p>2022 年 1 月 1 日生效，15 个成员，区域内 90% 以上货物最终零关税（20 年分阶段）。它降的是符合条件的批量进口关税，<strong>不免增值税，也不让小包自动免税</strong>。逐个 HS 编码对比 RCEP（Form R）和中国—东盟自贸协定（Form E），后者有时更低。做海外仓批量货时再用它。</p></div>
+    <div class="row"><b>物流时效</b><p>平台跨境约 7–15 天；快递：顺丰到新/马/泰 1–3 天，DHL/FedEx/UPS 到多数东盟首都 2–4 天，菜鸟 3–7 天。包税专线（货代报价，示意）：空运到菲/马/新 3–5 天、泰/越 4–6 天，22–26 元/公斤起；陆运到越/泰 7–10 天。空运/陆运按实际重与体积重（长×宽×高 cm ÷ 6000）取大。2026 年 2 月中国→越南空运曾报 1.40 美元/公斤（单人简报，非区域均价）。</p></div>
+    <div class="row"><b>货到付款 COD</b><p>在下降但没消失。按<strong>金额</strong>计（Worldpay 2026）：2025 年菲律宾 23%、越南 16%、泰国 15%。COD 重的市场拒收/配送失败率近 15%。在平台上卖的好处是平台负责收款；你的定价要扛得住拒收和回款延迟。</p></div>
+    <div class="row"><b>退货</b><p>跨境退货贵，常常不划算，货直接放弃、只退款。选低退货品类（无尺码、非易碎电子），写清当地语言退货政策。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>新手最该避开的坑</h2>
+  <div class="grid2">
+    <div class="card"><h3>纯拼价格</h3><p>2023–24 年 3–8 倍价差翻货的空间在收窄：费率涨、免税没了、Temu/SHEIN 和本地卖家用同一批货源。通用数据线、无设计手机壳、低价耳机、素色服装，没内容或设计优势就别碰。</p></div>
+    <div class="card"><h3>没算进去的费</h3><p>Shopee 5% 跨境技术费、TikTok 越南费率两年内从 2–3% 涨到 12.5%——费率在你依赖平台之后还会涨。每季度重新定价，不要做只在开业费率下才成立的生意。</p></div>
+    <div class="card"><h3>无证做受管制品类</h3><p>化妆品/食品/保健品、清真、SNI/TISI 电器、NBTC/SDPPI 无线设备。扣货、下架、强制退款是典型结局，而且外国卖家多数证照自己拿不了。</p></div>
+    <div class="card"><h3>侵权和被抄</h3><p>卖得好的产品 30–60 天被抄。不要抄品牌、logo、专利设计，不要用带别人商标的供应商图。做大了在目标市场注册商标（简报引用 200–500 美元/国）。</p></div>
+    <div class="card"><h3>大件、易碎、带电池首单</h3><p>家具 40% 以上买家吐槽配送破损；大厨房电器、充电宝、锂电池的体积运费、破损、运输限制和保修退货，会吃掉 15–30 美元商品的全部利润。</p></div>
+    <div class="card"><h3>没验证就囤货</h3><p>先压 500–1,000 件没验证的货，是把有限资金变滞销的最快方式。独立站同理。先证明一个产品，再扩。</p></div>
+    <div class="card"><h3>COD 重、低客单、单件卖</h3><p>菲律宾/越南约 15% 配送失败 + 退回 + 回款慢，5 美元订单还没算货品成本就亏了。组合到 15 美元以上。</p></div>
+    <div class="card"><h3>汇率</h3><p>越南盾/印尼盾/泰铢波动对利润的影响简报估 5–15%（单人估算）。本地货币定价留缓冲，定期回款，不要在贬值货币里压大额余额。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>第一名方案长什么样</h2>
+  <div class="card">
+    <h3>越南「小户型收纳组合装」· 零售 $15–25 · 客单价目标 ≥ $15</h3>
+    <ul class="tight">
+      <li><strong>亚克力旋转化妆品收纳盒</strong> ×1——1688 约 25–60 元，东南亚零售 12–28 美元（2026 年 3 月饱和度低，Victor Jia）；这是主角，TikTok 演示用它。</li>
+      <li><strong>可折叠布艺收纳箱 / 网格收纳袋</strong> ×1–2——网格袋 3.19 美元曾在某 TikTok 数据集卖出 1,312,562 件，需求已验证，但只能做组合搭配，绝不单卖。</li>
+      <li><strong>多功能厨房/浴室置物架或自粘挂钩套装</strong> ×1——3–12 美元区间。</li>
+    </ul>
+    <p>不要一开始做：大货架/家具（破损、体积）、带电收纳、任何 8 美元以下单品。示例账：单件批发 1–4 美元，整套成本约 5–9 美元；零售 15–25 美元；毛差 10–16 美元，扣平台抽成约 15–20%（2.25–5 美元）、跨境运费 2–4 美元、关税+越南 10% 增值税、测试期广告/达人约 5–10%。扣完每单净赚不到 3–4 美元，就换组合或改价。</p>
+  </div>
+</section>
+
+<section>
+  <h2>头 30 天怎么做</h2>
+  <div class="timeline">
+    <div class="step"><div class="when">第 1 周</div><div><b>零成本验证</b><p>用主角产品图反搜 Shopee 越南 / TikTok Shop 越南：数同款链接、评价量和价格。如果 50+ 个链接、每个 1,000+ 评价、同价，就换设计/颜色/组合。查 HS 编码，确认你的确切产品不触发 SNI/TISI/BPOM，确认越南关税 + 10% 增值税。</p></div></div>
+    <div class="step"><div class="when">第 1 周</div><div><b>开店</b><p>申请 Shopee 跨境（需要中国大陆/香港营业执照——没有公司执照，先解决这个再花钱进货）和 TikTok Shop 跨境。商品页全部越南语本地化（标题、图片、视频字幕），不要用英文/中文上架。</p></div></div>
+    <div class="step"><div class="when">第 2 周</div><div><b>打样</b><p>订 3 个组合方案的样品（简报预算 50–100 美元 + 运费）。查质量、包装、能否折叠平放、体积重。零售盒里做跌落测试，过不了就淘汰。</p></div></div>
+    <div class="step"><div class="when">第 3 周</div><div><b>首批货</b><p>只订最好的一个组合 50–100 套（不是 20 个 SKU）。走 Shopee SLS / TikTok 平台物流直发，不进海外仓。</p></div></div>
+    <div class="step"><div class="when">第 3–4 周</div><div><b>用内容开卖，不只是上架</b><p>拍 5–10 条 TikTok 短视频（收纳前后对比、「河内/胡志明小户型」角度），Shopee 标题做越南语搜索词，找 2–3 个小达人带货（佣金参考各品类 2–20%）。TikTok 广告每天 5–10 美元只做测试，3 天没加购的素材直接停。</p></div></div>
+    <div class="step"><div class="when">先写好</div><div><b>止损 / 放大规则</b><p>100 单后如果每单净利（扣完所有费、运费、税、广告、退货）低于 2 美元，或退货/拒收率超过 10%，停下来重新组合/定价，不要加 SKU。如果净利 ≥3–4 美元且复购/达人销量在涨，再进第二个市场（泰国），再考虑给爆品放一小批海外仓。</p></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>还没确认清楚的事</h2>
+  <div class="rows">
+    <div class="row"><b>你的确切落地成本</b><p>关税按 HS 编码定，RCEP/中国—东盟协定税率各异。没有货代对确切组合装的包税报价，任何每单成本都是估算。</p></div>
+    <div class="row"><b>印尼清真截止日</b><p>来源冲突：一说 2026 年 10 月，一说已推迟到 2028 年 10 月（PP 40/2026）。两个日期都不要当计划依据，直接查 BPJPH 或当地顾问。</p></div>
+    <div class="row"><b>印尼增值税 11% 还是 12%</b><p>法律 2025 年 1 月 1 日升到 12%，但多数商品按 11/12 税基计，实际约 11%。报价时写「名义 12%、实际约 11%」，并向快递/报关行确认。</p></div>
+    <div class="row"><b>泰国 2026 年 3 月关税上调</b><p>塑料/电子配件上限拟升到 30–40%，所读来源无确认生效日。给这类产品定价前复查泰国海关。</p></div>
+    <div class="row"><b>COD 占比口径</b><p>按金额（Worldpay：菲 23%、越 16%、泰 15%，2025 年）与按交易笔数/自报（区域约 31%、菲约 42%）差很多。做收入计划用按金额的。</p></div>
+    <div class="row"><b>「典型利润率」</b><p>第 2 节的价差是单人简报的毛差，未扣费/物流/税。研究没有找到东南亚跨境卖家的审计净利润数据集，所以本页所有净利都是示意，要用你自己的落地成本表替换。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>来源</h2>
+  <p class="lead">研究日期 2026 年 12 月 10 日。费率、税率和品类数字变化很快，定价前在卖家中心核对、按确切 HS 编码问报关行。</p>
+  <ul class="sources">
+    <li>Google / Temasek / Bain《e-Conomy SEA 2026》（2026 年 10 月 21 日）— <a href="https://blog.google/company-news/inside-google/around-the-globe/google-asia/e-conomy-sea-report-2026/" target="_blank" rel="noopener">blog.google</a></li>
+    <li>Momentum Works《Ecommerce in Southeast Asia 2026》（2026 年 4 月），经 Digital in Asia GMV 追踪 — <a href="https://digitalinasia.com/tiktok-shop-shopee-gmv-tracker/" target="_blank" rel="noopener">digitalinasia.com</a></li>
+    <li>Digital in Asia《Shopee, Lazada and TikTok Shop Seller Fees: A Southeast Asia Comparison (2026)》— <a href="https://digitalinasia.com/shopee-lazada-tiktok-shop-fees-2026/" target="_blank" rel="noopener">digitalinasia.com</a></li>
+    <li>Digital in Asia 货到付款与直播机构分析 — <a href="https://digitalinasia.com/cash-on-delivery-southeast-asia/" target="_blank" rel="noopener">digitalinasia.com</a>；<a href="https://digitalinasia.com/mcn-affiliate-networks-southeast-asia/" target="_blank" rel="noopener">digitalinasia.com</a></li>
+    <li>Victor Jia《Cross-Border E-Commerce Arbitrage Report: China to Southeast Asia》（2026 年 3 月 9 日，单人简报，利润为示意）— <a href="https://victorjia.substack.com/p/cross-border-e-commerce-arbitrage-e53" target="_blank" rel="noopener">victorjia.substack.com</a></li>
+    <li>ShopSeek 东南亚线上购物品类 — <a href="https://www.shopseek.app/blog/what-do-people-buy-online-the-most-in-southeast-asia" target="_blank" rel="noopener">shopseek.app</a>；Accio Shopee 热卖产品 — <a href="https://www.accio.com/business/top-selling-products-in-shopee" target="_blank" rel="noopener">accio.com</a></li>
+    <li>低值免税：DHL 指南、Tilleke &amp; Gibbins（2025 年 11 月 12 日）— <a href="https://www.tilleke.com/insights/thailand-to-remove-import-duty-exemption-for-low-value-goods/" target="_blank" rel="noopener">tilleke.com</a>；<a href="https://traddal.com/resources/de-minimis" target="_blank" rel="noopener">traddal.com</a></li>
+    <li>宠物用品：阿里巴巴卖家白皮书 — <a href="https://seller.alibaba.com/blogs/2026/southeast-asia/pet-supplies/export-strategy-white-paper" target="_blank" rel="noopener">seller.alibaba.com</a></li>
+    <li>RCEP 关税指南 — <a href="https://www.greathensen.com/en/guide/rcep-tariff-optimization-china-asean.html" target="_blank" rel="noopener">greathensen.com</a>；Shopee 开店指南 — <a href="https://purplemark.net/blog/shopee-ecommerce-guide" target="_blank" rel="noopener">purplemark.net</a></li>
+    <li>平台综合成本：e27（2026 年 4 月 17 日）— <a href="https://e27.co/why-sellers-cant-escape-the-e-commerce-platforms-that-squeeze-them-20260417/" target="_blank" rel="noopener">e27.co</a></li>
+  </ul>
+</section>
+
+<footer>本页是市场分析，不是投资或税务建议。所有金额为美元（另有标注除外）。下单前请按确切 HS 编码向货代/报关行确认落地成本，并在卖家中心核对当前费率。</footer>
+</div>
+
+<script>
+var countries=[
+ {id:"vn",name:"越南",rank:"新手第 1",gmv:20.4,growth:"+27.3%",growthLabel:"2025 平台增速",headline:"增长最快，离中国最近",mix:[["Shopee",58],["TikTok Shop",39],["Lazada",3]],facts:[["$320亿","2026 电商预测，+22%"],["$490亿","2026 数字经济，+20%"],["无免税额","2025-02-18 取消"],["10%","增值税"]],points:["与中国陆地接壤，线路最快最便宜；2026 年 2 月中国→越南空运曾报 $1.40/公斤（单人简报）。","Shopee 58% + TikTok 39% = 97%，两个平台、一种语言就能覆盖绝大部分平台流量。","代价：每一单都要交关税+10% 增值税；越南语本地化必做；本地注册公司慢且贵（有攻略称最长 8 个月、法律费约 12 万元人民币，单源说法，未核实），所以先跨境测试。"]},
+ {id:"th",name:"泰国",rank:"新手第 2",gmv:35.5,growth:"+51.8%",growthLabel:"2025 平台增速，六国最快",headline:"第二大市场，客单价更高",mix:[["Shopee",50],["TikTok Shop",32],["Lazada",18]],facts:[["$355亿","2025 平台 GMV"],["无免税额","2026-01-01 取消"],["7%","增值税"],["60%","时尚占泰国电商"]],points:["客单价和品牌意愿更高；时尚占电商 60%，美妆占线上活动 43.2%。","代价：2026 年起无免税额；2026 年 3 月宣布塑料/电子配件关税上限拟升至 30–40%（生效日待确认）；受管制商品需要泰国公司持有 FDA/TISI 证照。","适合做第二个市场：越南验证完产品，再进泰国。"]},
+ {id:"my",name:"马来西亚",rank:"新手第 3",gmv:17.0,growth:"+47.6%",growthLabel:"2025 平台增速",headline:"均衡，英文好用",mix:[["Shopee",53],["TikTok Shop",38],["Lazada",9]],facts:[["$170亿","2025 平台 GMV"],["500 林吉特","关税门槛，约 $124"],["10%","低值商品销售税"],["英文","广泛可用"]],points:["互联网渗透高，英文广泛可用；数字经济增速与越南并列最快（+20%）。","绝对体量较小；美妆/食品有清真需求；高端和健康品类强。","适合做第 2 或第 3 个市场。"]},
+ {id:"ph",name:"菲律宾",rank:"新手第 4",gmv:21.1,growth:"+32.0%",growthLabel:"2025 平台增速",headline:"免税门槛慷慨，物流难",mix:[["Shopee",49],["TikTok Shop",29],["Lazada",22]],facts:[["$211亿","2025 平台 GMV"],["10,000 比索","免税门槛，约 $159"],["23%","COD 占电商金额（2025）"],["约 15%","COD 配送失败率"]],points:["税务上吸引人：10,000 比索以下免关税和税。","但群岛尾程贵且慢，COD 占比六国最高，拒收约 15%。","只适合轻、高客单的组合装；避开重货大件。"]},
+ {id:"sg",name:"新加坡",rank:"新手第 5 · 小众高端",gmv:5.9,growth:"+21.0%",growthLabel:"2025 平台增速",headline:"最好操作，盘子最小",mix:[["Shopee",52],["Lazada",36],["TikTok Shop",6],["Amazon",6]],facts:[["$59亿","2025 平台 GMV，六国最小"],["400 新元","GST 减免，约 $313"],["9%","GST"],["0%","多数商品关税"]],points:["英文、GST 9%、多数商品零关税，合规最容易。","但盘子最小，价格/品质期待最高，TikTok 弱（6%），靠 Shopee/Lazada 货架电商。","当高端测试市场，不当走量引擎。"]},
+ {id:"id",name:"印度尼西亚",rank:"新手第 6 · 以后再进",gmv:57.7,growth:"+2.2%",growthLabel:"2025 平台增速",headline:"最大，也最难",mix:[["Shopee",54],["TikTok+Tokopedia",38],["Lazada",6],["Blibli",3]],facts:[["$577亿","2025 平台 GMV，最大"],["$3","免税额，等于没有"],["约 11%","增值税实际税率"],["BPOM/SNI/清真","证照门槛"]],points:["占区域平台 GMV 约 37%，长期体量无可替代；但 2025 年平台增速只有 2.2%。","不要从这里开始：3 美元免税额、包/鞋/纺织品保护性关税、BPOM+SNI+清真、进口商资质要求、2026 年起的禁限清单，清关据攻略要 1–2 周。","等在越南/泰国验证完产品，或有了当地进口商伙伴再进。穆斯林 modest fashion 和清真美妆是最大机会，也是最大合规负担。"]}
+];
+var tabsEl=document.getElementById("countryTabs"),cardEl=document.getElementById("countryCard");
+countries.forEach(function(c,i){
+  var b=document.createElement("button");b.textContent=c.name;b.setAttribute("aria-pressed",i===0?"true":"false");
+  b.onclick=function(){Array.prototype.forEach.call(tabsEl.children,function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");renderCountry(c)};
+  tabsEl.appendChild(b);
+});
+function renderCountry(c){
+  var bars=c.mix.map(function(m,i){return '<div class="bar-row"><span>'+m[0]+'</span><div class="bar"><i class="'+(i===1?"alt":i>1?"grey":"")+'" style="width:'+m[1]+'%"></i></div><span>'+m[1]+'%</span></div>'}).join("");
+  var facts=c.facts.map(function(f){return "<div><b>"+f[0]+"</b><span>"+f[1]+"</span></div>"}).join("");
+  var pts=c.points.map(function(p){return "<li>"+p+"</li>"}).join("");
+  cardEl.innerHTML="<h3>"+c.name+'<span class="rankbadge">'+c.rank+"</span></h3><p style='color:var(--muted);margin:6px 0 0'>"+c.headline+" · 2025 平台 GMV "+Math.round(c.gmv*10)+" 亿美元 · "+c.growthLabel+" "+c.growth+"</p>"
+    +'<div class="cgrid"><div><strong>平台占比（2025）</strong>'+bars+'<ul class="tight">'+pts+'</ul></div><div class="kv">'+facts+"</div></div>";
+}
+renderCountry(countries[0]);
+
+var cats=[
+ ["家居收纳（小件、可折叠、非电器）","亚克力收纳盒、折叠箱、网格袋、厨房小推车/置物架","低风险","", "<strong>需求：</strong>家居生活类东南亚超 270 亿美元，Shopee 多市场领先，需求稳定、季节性低；网格收纳袋 3.19 美元在某 TikTok 数据集卖出 1,312,562 件。<br><strong>价差：</strong>批发 $0.80–3.20 → 零售 $4.50–18，毛差 45–65%（未扣费）。低价端对价格敏感，解法是组合装：客单价做到 15 美元以上，别卖 3 美元单品，运费会吃掉订单。<br><strong>物流/认证：</strong>小件可折叠是新手最佳；无电池、无液体、一般无强制标准。避开大件家具（40%+ 买家吐槽破损）和中空大塑料（体积重按 ÷6000 计）。<br><strong>竞争：</strong>无品牌塑料拼价格是红海；设计感、配色统一的套装能差异化。TikTok 前后对比演示转化好。"],
+ ["美妆工具（非液体）","LED 面罩、冰滚轮、面部按摩器、化妆品收纳盒","中风险","mid","<strong>需求：</strong>美妆个护是增长最快的大品类，复合增速 16.4%（ShopSeek）；直播美妆转化约为货架的 3 倍；LED 设备在越南、泰国 TikTok Shop 走红。<br><strong>价差：</strong>LED 面罩 $4.50–12 → $25–65，毛差 65–82%，是简报里最高的，但品质参差、退货保修会吃掉。冰滚轮客单低，只能做组合搭配。<br><strong>认证：</strong>工具本身一般不需要化妆品备案，但「治疗、祛痘」等医疗宣称会触发医疗器械/广告审查；带电池款可能要当地电器/电信认证。优先手动/USB 款，不做医疗宣称。<strong>不要一开始卖护肤液体本身。</strong>"],
+ ["手机/笔记本配件（非电池）","手机壳、磁吸支架、折叠支架、数据线","低风险","", "<strong>需求：</strong>电子产品按订单金额最大，占 GMV 20–30%；300 美元以下中端手机是走量主力，配件长尾巨大。<br><strong>价差：</strong>手机壳/支架 ¥10–22 → $8–18；折叠支架 ¥20–45 → $12–25。薄利走量。低价耳机毛差 35–55% 但竞争极高，不要用耳机打头阵。<br><strong>物流/认证：</strong>极小极轻，物流赢家。非电池配件认证低；充电宝/耳机等锂电池或蓝牙产品要电池运输限制 + NBTC/SDPPI 型式核准。<br><strong>竞争：</strong>非常激烈，数据线和通用手机壳是被抄得最狠的品类。只能靠设计、组合（壳+支架+座）或 TikTok 演示赢。"],
+ ["宠物用品（非食品、非智能）","玩具、梳毛刷、食盆、猫砂配件、宠物包","低风险","", "<strong>需求：</strong>东南亚宠物用品贸易 2025 年 28 亿美元，+12.5%，预计 2026 年超 32 亿美元（阿里巴巴白皮书）；越南增速最快 +18.2%，泰国份额最大 32%。<br><strong>价差：</strong>智能配件 $2.50–15 → $12–45，毛差 50–70%；非电子玩具/刷子客单低，要组合。<br><strong>物流/认证：</strong>玩具、刷子、食盆好运；猫爬架、猫砂、宠物包大而重，首单避开。食品和保健品要目的地注册；智能设备要电子+电池认证。<strong>从非电子、非食品开始。</strong><br><strong>竞争：</strong>低到中，Shopee 上供给相对不足；TikTok 宠物内容强。"],
+ ["小型家电（便携、可演示）","无叶挂脖风扇、迷你加湿器、手动便携咖啡机","中高风险","mid","<strong>需求：</strong>小家电/智能家居随紧凑居住增长；挂脖风扇 ¥18–40 → $10–22，加湿器 ¥15–35 → $8–18，手动咖啡机 ¥55–120 → $30–65，2026 年 3 月饱和度低。<br><strong>价差：</strong>纸面上约 50% 毛差，但对价格和保修都敏感：一单 20 美元风扇退货，跨境退运费能吃掉 5–10 单利润。<br><strong>认证：</strong>风扇、电饭煲、熨斗、充电宝等多在泰国 TISI / 印尼 SNI 强制标准内；带 Wi-Fi/无线电要 NBTC/SDPPI。首单避开市电电器，优先手动/USB、紧凑、防摔包装。"],
+ ["时尚配件（小件轻量）","首饰、发饰、腰带、小包——不是服装","中风险","mid","<strong>需求：</strong>时尚服装按交易量最大，约占区域电商收入 30%、跨境交易 29.95%（ShopSeek）；泰国时尚占其电商 60%。配件蹭同一需求，又没有尺码问题。<br><strong>价差：</strong>批发低、纸面加价高，但价格极敏感、优惠券文化重。设计型首饰/发饰能守住利润，通用款一路杀价。<br><strong>认证/风险：</strong>包和纺织品有关税保护（印尼包 15–20%、纺织品 15–25%；泰国服装/鞋约 30%、包约 20%）。商标侵权风险最高：仿牌、擦边 logo 会被下架/扣货。用原创设计。<br><strong>竞争：</strong>非常激烈，直播试穿是标配，静态上架会死。"],
+ ["户外/健身配件（轻量、非电器）","弹力带、瑜伽配件、可折叠装备、姿势矫正器","低风险","", "<strong>需求：</strong>健康养生需求持续；智能姿势矫正器 ¥30–65 → $18–35，2026 年 3 月饱和度很低。户外在东南亚电商体量小于上面六类，所以排最后。<br><strong>价差：</strong>中客单、可演示、能和健身内容组合。保健品/蛋白粉利润更高但受管制，排除。<br><strong>物流/认证：</strong>弹力带、绑带轻便（瑜伽垫体积大，优先小件）。非电器配件认证低；不做医疗宣称，蓝牙穿戴要无线电认证。<br><strong>竞争：</strong>中等，靠垂类达人；季节性和趋势性强，不要压货。"]
+];
+document.getElementById("catList").innerHTML=cats.map(function(c,i){
+  return '<details class="cat"'+(i===0?" open":"")+'><summary><span class="num">'+(i+1)+'</span><span class="t"><b>'+c[0]+'</b><span>'+c[1]+'</span></span><span class="pill '+c[3]+'">'+c[2]+'</span></summary><div class="body">'+c[4]+"</div></details>";
+}).join("");
+
+function money(v){return (v<0?"−$":"$")+Math.abs(v).toFixed(2)}
+function calc(){
+  var price=+document.getElementById("inPrice").value,cost=+document.getElementById("inCost").value,
+      fee=+document.getElementById("inFee").value,ship=+document.getElementById("inShip").value,tax=+document.getElementById("inTax").value;
+  var feeAmt=price*fee/100,taxAmt=price*tax/100,net=price-cost-feeAmt-ship-taxAmt;
+  document.getElementById("oPrice").textContent=money(price);
+  document.getElementById("oCost").textContent=money(cost);
+  document.getElementById("oFee").textContent=fee+"%";
+  document.getElementById("oShip").textContent=money(ship);
+  document.getElementById("oTax").textContent=tax+"%";
+  document.getElementById("netBig").textContent=money(net);
+  document.getElementById("rPrice").textContent=money(price);
+  document.getElementById("rCost").textContent="−"+money(cost);
+  document.getElementById("rFee").textContent="−"+money(feeAmt);
+  document.getElementById("rShip").textContent="−"+money(ship);
+  document.getElementById("rTax").textContent="−"+money(taxAmt);
+  var v=document.getElementById("netVerdict");
+  if(net>=4)v.textContent="✓ 达到报告的 3–4 美元判断线以上，可以小批量测试。";
+  else if(net>=3)v.textContent="✓ 刚达到 3–4 美元判断线，留一点退货和汇率缓冲再测。";
+  else if(net>=0)v.textContent="⚠ 有利润但低于 3 美元判断线：换组合、提价或降成本，别靠冲量。";
+  else v.textContent="✕ 亏钱。这个价格/成本组合不要下单。";
+}
+["inPrice","inCost","inFee","inShip","inTax"].forEach(function(id){document.getElementById(id).addEventListener("input",calc)});
+calc();
+</script>
+</body>
+</html>
